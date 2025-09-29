@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyShop - E-Commerce</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+        }
+
+        header {
+            background: #2874f0;
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        header .search {
+            flex: 1;
+            margin: 0 15px;
+        }
+
+        header .search input {
+            width: 100%;
+            padding: 8px;
+            border: none;
+            border-radius: 4px;
+        }
+
+        header nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        .banner {
+            box-sizing: border-box;
+            width: 90%;
+            height: 400px;
+            background-image: url(Modern\ shopping.webp);
+            background-size: cover;
+            margin: 2cm;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .categories {
+
+
+            margin: 20px;
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        .categories h2 {
+            margin-bottom: 15px;
+            color: #2874f0;
+        }
+
+        .category-grid {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            height: 200px;
+
+        }
+
+        .cat-card {
+            text-align: center;
+            background: white;
+            padding: 15px;
+            transition: 0.5s;
+            border-radius: 20px;
+            width: 180PX;
+            height: 140px;
+            box-shadow: 0px 0px 20px grey;
+        }
+
+        .cat-card:hover {
+            background: #e3e3e3;
+        }
+
+        .cat-card img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            box-shadow: 0px 0px 20px red;
+        }
+
+        .cat-card p {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .products {
+            padding: 20px;
+        }
+
+        .products h2 {
+            margin-bottom: 15px;
+            color: #2874f0;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            text-align: center;
+            margin: 40PX auto;
+            transition: 0.3s;
+            box-shadow: 0px 0px 30px grey;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+        }
+
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            margin: 10px 0;
+            color: #333;
+        }
+
+        .card p {
+            color: green;
+            font-weight: bold;
+        }
+
+        .card button {
+            background: #2874f0;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            margin-top: 8px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .login {
+
+
+            background: #fff;
+            margin: 40px auto;
+            padding: 20px;
+            border-radius: 5px;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login h2 {
+            margin-bottom: 15px;
+            color: #2874f0;
+        }
+
+        .login input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+
+        .login button {
+            width: 100%;
+            background: #2874f0;
+            color: white;
+            border: none;
+            padding: 10px;
+            font-size: 16px;
+            margin-top: 10px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+
+        footer {
+            background: #172337;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+
+        .cat-card:hover {
+            transform: scale(0.8)
+        }
+
+        .card:hover {
+            transform: scale(0.8);
+
+        }
+
+        .banner h1 {
+            text-shadow: 0px 0px 30px white;
+            font-weight: 600;
+
+            font-size: 40px;
+            color: #2874f0;
+            margin-bottom: 4cm;
+        }
+
+        .banner button {
+            padding: 15px;
+            border: 1px solid rgb(228, 89, 9);
+            border-radius: 15px;
+            font-size: 18px;
+            color: rgb(228, 89, 9);
+            cursor: pointer;
+            box-shadow: 0px 0px 20px red;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">MyShop</div>
+        <div class="search">
+            <input type="text" placeholder="Search for products...">
+        </div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#cart">Cart</a>
+            <a href="#login">Login</a>
+        </nav>
+    </header>
+    <div class="banner">
+        <h1>More Easy to online shopping</h1>
+        <button><a href=""> Go To Categories</a></button>
+    </div>
+
+    <section id="categories" class="categories">
+        <h2>Shop by Categories</h2>
+        <div class="category-grid">
+            <div class="cat-card">
+                <img src="shopping (3).webp" alt="Mobiles">
+                <p>Mobiles</p>
+            </div>
+            <div class="cat-card">
+                <img src="images (1).jpeg" alt="Fashion">
+                <p>Fashion</p>
+            </div>
+            <div class="cat-card">
+                <img src="images (2).jpeg" alt="Electronics">
+                <p>Electronics</p>
+            </div>
+            <div class="cat-card">
+                <img src="download (2).jpeg" alt="Home">
+                <p>Home</p>
+            </div>
+            <div class="cat-card">
+                <img src="download (3).jpeg" alt="Grocery">
+                <p>Grocery</p>
+            </div>
+            <div class="cat-card">
+                <img src="download (4).jpeg" alt="Toys">
+                <p>Toys</p>
+            </div>
+        </div>
+    </section>
+    <section id="cart" class="products">
+        <h2>Featured Products</h2>
+        <div class="product-grid">
+            <div class="card">
+                <img src="shopping.webp" alt="Product">
+                <h3>Smartphone</h3>
+                <p>₹9,999</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="shopping (1).webp" alt="Product">
+                <h3>Headphones</h3>
+                <p>₹1,499</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="download (1).jpeg">
+                <h3>Sports Shoes</h3>
+                <p>₹2,199</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="shopping (2).webp" alt="Product">
+                <h3>Wrist Watch</h3>
+                <p>₹1,999</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="download (5).jpeg" alt="Product">
+                <h3>TV</h3>
+                <p>₹5,999</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="images (3).jpeg" alt="Product">
+                <h3>Ball</h3>
+                <p>₹99</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="download (6).jpeg" alt="Product">
+                <h3>Laptop</h3>
+                <p>₹11,999</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="download (7).jpeg" alt="Product">
+                <h3>Shirt</h3>
+                <p>₹199</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="download (8).jpeg" alt="Product">
+                <h3>Foot Ball</h3>
+                <p>₹599</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="download (9).jpeg" alt="Product">
+                <h3>Light</h3>
+                <p>₹59</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="download (10).jpeg" alt="Product">
+                <h3>Wrist Watch</h3>
+                <p>₹1,999</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="download (11).jpeg" alt="Product">
+                <h3>Airpods</h3>
+                <p>₹599</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="download (12).jpeg" alt="Product">
+                <h3>Java Book</h3>
+                <p>₹399</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="download (13).jpeg" alt="Product">
+                <h3>Python Book</h3>
+                <p>₹499</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="images (4).jpeg" alt="Product">
+                <h3>MT 15 Bike</h3>
+                <p>₹245999</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="images (5).jpeg" alt="Product">
+                <h3>R15 Bike</h3>
+                <p>₹299999</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="download (14).jpeg" alt="Product">
+                <h3>Cricket Kit</h3>
+                <p>₹2,999</p>
+                <button>Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="login" class="login">
+        <h2>Login to MyShop</h2>
+        <form>
+            <input type="text" placeholder="Enter Username" required>
+            <input type="password" placeholder="Enter Password" required>
+            <button type="submit">Login</button>
+        </form>
+    </section>
+
+
+    <footer>
+        <p>© 2025 MyShop. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>
